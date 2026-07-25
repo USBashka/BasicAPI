@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BasicAPI — a tiny web framework written in Mojo">
+  <title>BasicAPI · Mojo web framework</title>
+  <style>:root{--bg:#09090b;--panel:#111116;--ink:#f5f5f5;--muted:#a1a1aa;--line:#27272a;--hot:#ff5a1f;--gold:#ffb224}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -10%,#3a1710 0,transparent 32%),var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,sans-serif}nav,main,footer{width:min(1060px,calc(100% - 40px));margin:auto}nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}nav a,footer a{color:var(--muted);text-decoration:none;margin-left:24px}.brand{margin:0!important;color:#fff!important;font-weight:800;font-size:20px;letter-spacing:-.04em}.brand span,h1 em{color:var(--hot);font-style:normal}.hero{padding:100px 0 72px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(52px,9vw,96px);line-height:.93;letter-spacing:-.065em;max-width:850px;margin:22px 0 28px}.hero>p{color:var(--muted);font-size:20px;max-width:650px}.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:38px 0}.primary{background:linear-gradient(135deg,var(--hot),var(--gold));color:#111;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:9px}.actions code{color:#d4d4d8;background:#18181b;border:1px solid var(--line);padding:10px 14px;border-radius:9px}.terminal{margin-top:58px;border:1px solid var(--line);background:#0c0c0f;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008}.terminal span,.terminal strong{display:inline-block;padding:12px 16px;font:13px ui-monospace,monospace}.terminal strong{float:right;color:#53d769}.terminal pre{margin:0;border-top:1px solid var(--line);padding:22px;color:#fbbf24;overflow:auto}article{padding:70px 0;border-top:1px solid var(--line)}article h1,article h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:24px 0}article p,article li{color:var(--muted);max-width:760px}article strong{color:#fff}article code{color:var(--gold)}article a{color:var(--hot)}footer{border-top:1px solid var(--line);padding:28px 0 46px;color:var(--muted);display:flex;justify-content:space-between}@media(max-width:600px){.hero{padding-top:70px}nav div{display:none}footer{display:block}footer a{display:block;margin:8px 0}}
+</style>
+</head>
+<body>
+  <nav><a class="brand" href="/">Basic<span>API</span></a><div><a href="/health">Health</a><a href="/docs">GitHub</a></div></nav>
+
+  <main>
+    <section class="hero"><div class="eyebrow">Mojo 1.0 · minimal by design</div><h1>Web APIs at <em>Mojo speed.</em></h1><p>A tiny, readable web framework for handlers, HTML templates, nested includes, and Markdown — built in Mojo.</p><div class="actions"><a class="primary" href="/docs">View on GitHub →</a><code>make build &amp;&amp; ./dist/basicapi-site</code></div><div class="terminal"><span>GET /health</span><strong>200</strong><pre>{"status":"ok","framework":"BasicAPI","language":"Mojo"}</pre></div></section>
+
+    <h1>Small core. Useful defaults.</h1>
+<p>BasicAPI gives Mojo projects method-aware <strong>request handlers</strong>, typed responses, nested HTML templates, and Markdown includes without a heavy dependency graph.</p>
+<ul>
+<li>GET, POST, PUT, and DELETE routing</li>
+<li>Text, HTML, JSON, redirects, and custom status codes</li>
+<li>Variables such as <code>{value}</code> in HTML templates</li>
+<li>Recursive <code>include(&quot;partial.html&quot;)</code> composition</li>
+<li>Markdown rendered by <code>include(&quot;article.md&quot;)</code></li>
+</ul>
+<h2>One idea, end to end</h2>
+<p>Define routes, return a <code>Response</code>, and let the tiny transport handle HTTP. Templates and Markdown are rendered in Mojo; Python is used only as a standard-library socket bridge while Mojo networking evolves.</p>
+
+  </main>
+  <footer><span>Built with 🔥 Mojo and BasicAPI.</span><a href="https://github.com/USBashka/BasicAPI">MIT License</a></footer>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Mojo and test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-dev
+          uv venv .venv
+          uv pip install --python .venv/bin/python 'mojo==1.0.0b2' 'pytest==9.1.1'
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Run native Mojo tests
+        run: |
+          mojo run -I src tests/test_types.mojo
+          mojo run -I src tests/test_router.mojo
+          mojo run -I src tests/test_templates.mojo
+          cd examples/site
+          mojo run -I ../../src test_site.mojo
+      - name: Run transport and site-builder tests
+        run: .venv/bin/python -m pytest tests/test_transport.py tests/test_render_site.py -q
+      - name: Build the Mojo server executable
+        run: make build PYTHON=.venv/bin/python
+      - name: Verify generated GitHub Pages output
+        run: |
+          .venv/bin/python tools/render_site.py --output /tmp/basicapi-page.html
+          cmp /tmp/basicapi-page.html docs/index.html

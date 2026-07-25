@@ -1,0 +1,9 @@
+.test-venv/
+.pixi/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+dist/
+.mojo_cache/
+__mojocache__/
+.DS_Store
