@@ -37,7 +37,7 @@ The current official package is a prerelease:
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 uv venv .venv
-uv pip install --python .venv/bin/python 'mojo==1.0.0b2' 'pytest==9.1.1'
+uv pip install --python .venv/bin/python --prerelease allow 'mojo==1.0.0b2' 'pytest==9.1.1'
 source .venv/bin/activate
 mojo --version
 ```
